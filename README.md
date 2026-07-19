@@ -6,11 +6,22 @@ The application equips a Large Language Model with specialized tools instead of 
 
 ---
 
-## 🚀 Overview
+## 🚀Project Overview
 
-CitySphere AI demonstrates the fundamentals of **Agentic AI**, where an LLM is capable of making decisions and invoking external tools to retrieve real-world information.
+CitySphere AI is an **Agentic AI application** that demonstrates how Large Language Models (LLMs) can interact with external tools to solve real-world tasks autonomously. Instead of relying solely on the knowledge stored within the language model, the application extends its capabilities by equipping it with custom-built tools that provide access to live information.
 
-The project integrates multiple APIs through custom LangChain tools and provides a conversational interface for querying weather information and city-specific news.
+The project is built around the concept of **tool calling**, where a LangChain Agent acts as the decision-making layer. When a user submits a query, the agent first analyzes the intent of the request, determines whether external information is required, selects the most appropriate tool, executes it, and finally combines the retrieved data with the reasoning capabilities of the LLM to generate a natural language response.
+
+To demonstrate this workflow, the application integrates two custom AI tools:
+
+- **Weather Tool** – Retrieves real-time weather information using the OpenWeather API.
+- **News Tool** – Retrieves the latest city-specific news using the Tavily Search API.
+
+These tools are implemented using LangChain's `@tool` abstraction and registered with a LangChain Agent powered by **Mistral AI**, enabling dynamic tool selection without hardcoded routing logic.
+
+The project also includes a modern Streamlit interface that provides an intuitive conversational experience, allowing users to interact with the agent using natural language while showcasing the complete lifecycle of an agentic workflow—from user query and reasoning to tool execution and response generation.
+
+Overall, CitySphere AI serves as a practical demonstration of fundamental Agentic AI concepts, including custom tool development, LLM reasoning, autonomous tool invocation, API integration, and conversational application design.
 
 ---
 
