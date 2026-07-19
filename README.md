@@ -1,37 +1,110 @@
 # 🌍 CitySphere AI
 
-An AI-powered city assistant built with **Streamlit**, **LangChain**, **Mistral AI**, **OpenWeather API**, and **Tavily Search**.
+An **Agentic AI application** built with **LangChain**, **Mistral AI**, and **Streamlit** that demonstrates autonomous tool calling through custom AI tools.
 
-CitySphere AI enables users to retrieve real-time weather information, stay updated with the latest city news, and interact with an AI assistant using natural language through an intuitive web interface.
+The application equips a Large Language Model with specialized tools instead of hardcoding workflows. Based on the user's query, the agent reasons about the task, selects the appropriate tool, executes it, and generates a contextual response.
+
+---
+
+## 🚀 Overview
+
+CitySphere AI demonstrates the fundamentals of **Agentic AI**, where an LLM is capable of making decisions and invoking external tools to retrieve real-world information.
+
+The project integrates multiple APIs through custom LangChain tools and provides a conversational interface for querying weather information and city-specific news.
 
 ---
 
 ## ✨ Features
 
-- 🌤 Real-time weather information for cities worldwide
-- 📰 Latest city news using Tavily Search
-- 🤖 AI-powered conversational assistant
+- 🤖 LangChain Agent with autonomous tool selection
+- 🛠 Custom AI tools built using LangChain's `@tool`
+- 🌤 Real-time weather information
+- 📰 Latest city news retrieval
+- 🧠 LLM-driven reasoning and tool invocation
 - 💬 Natural language interaction
-- 🎨 Modern Streamlit interface with a custom UI
-- ⚡ LangChain Agent integration
+- 🎨 Modern Streamlit user interface
 
 ---
 
-## 🛠️ Tech Stack
+## 🧠 Agent Workflow
+
+```text
+                   User Query
+                        │
+                        ▼
+                LangChain Agent
+                        │
+                Mistral AI Reasoning
+                        │
+        ┌───────────────┴───────────────┐
+        ▼                               ▼
+ Weather Tool                    News Tool
+(OpenWeather API)            (Tavily Search)
+        │                               │
+        └───────────────┬───────────────┘
+                        ▼
+               AI Generated Response
+                        │
+                        ▼
+                 Streamlit Interface
+```
+
+---
+
+## ⚙️ How It Works
+
+1. The user submits a query through the Streamlit interface.
+2. The LangChain Agent analyzes the request.
+3. The Mistral LLM determines whether a tool is required.
+4. The agent selects the most appropriate tool.
+5. The selected tool retrieves live information from an external API.
+6. The LLM generates a natural language response using the retrieved data.
+
+---
+
+## 🛠 Custom AI Tools
+
+### 🌤 Weather Tool
+
+Retrieves live weather information for any city using the OpenWeather API.
+
+**Returns**
+
+- Current Temperature
+- Weather Condition
+- Humidity
+- City & Country
+
+---
+
+### 📰 News Tool
+
+Retrieves the latest news related to a city using Tavily Search.
+
+**Returns**
+
+- Latest Headlines
+- Article Summaries
+- Source Links
+- Multiple News Results
+
+---
+
+## 💻 Technology Stack
 
 | Category | Technologies |
 |-----------|--------------|
-| Language | Python |
+| Programming Language | Python |
 | Frontend | Streamlit |
-| AI Framework | LangChain |
-| LLM | Mistral AI |
+| Agent Framework | LangChain |
+| Language Model | Mistral AI |
 | Weather API | OpenWeather API |
-| News API | Tavily Search |
+| Search API | Tavily Search |
 | Styling | HTML, CSS |
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 CitySphere-AI/
@@ -47,7 +120,6 @@ CitySphere-AI/
 ├── Agents.py
 ├── requirements.txt
 ├── .env.example
-├── .gitignore
 ├── README.md
 ```
 
@@ -55,20 +127,20 @@ CitySphere-AI/
 
 ## 🚀 Installation
 
-Clone the repository:
+Clone the repository
 
 ```bash
 git clone https://github.com/Psingla817/CitySphere-AI.git
 cd CitySphere-AI
 ```
 
-Create a virtual environment:
+Create a virtual environment
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it.
+Activate the virtual environment
 
 ### Windows
 
@@ -82,7 +154,7 @@ Activate it.
 source .venv/bin/activate
 ```
 
-Install dependencies:
+Install the dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -92,7 +164,7 @@ pip install -r requirements.txt
 
 ## 🔑 Environment Variables
 
-Create a `.env` file in the project root and add:
+Create a `.env` file in the project root.
 
 ```env
 MISTRAL_API_KEY=your_mistral_api_key
@@ -102,66 +174,38 @@ TAVILY_API_KEY=your_tavily_api_key
 
 ---
 
-## ▶️ Run the Project
+## ▶️ Run the Application
 
 ```bash
 streamlit run ui.py
 ```
 
----
 
-## 💬 Sample Queries
 
-- Weather in Delhi
-- Latest news in Tokyo
-- Weather in London
-- News in Mumbai
-- What's the weather in Paris?
 
----
 
-## 📸 Screenshots
+## 🎯 Key Concepts Demonstrated
 
-> Add screenshots here after uploading your project.
-
-### Home Page
-
-*(Add screenshot)*
-
-### Chat Interface
-
-*(Add screenshot)*
-
-### Weather Response
-
-*(Add screenshot)*
-
-### News Response
-
-*(Add screenshot)*
+- Agentic AI
+- LangChain Agents
+- Tool Calling
+- Custom Tool Development
+- LLM Reasoning
+- Multi-tool Orchestration
+- API Integration
+- Prompt Engineering
+- Streamlit Application Development
 
 ---
 
-## 🚀 Future Improvements
+## 🔮 Future Enhancements
 
-- Weather forecast support
 - Multi-city comparison
-- Voice interaction
-- Chat history
+- Weather forecasting
 - Interactive maps
-- Multi-language support
+- Voice-based interaction
+- Additional domain-specific tools
+- Memory-enabled conversations
 
 ---
 
-## 👩‍💻 Author
-
-**Prachi Singla**
-
-B.Tech – Robotics & Artificial Intelligence  
-Thapar Institute of Engineering & Technology
-
----
-
-## 📄 License
-
-This project is shared for educational and portfolio purposes.
